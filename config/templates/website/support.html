@@ -2,7 +2,7 @@
 {% load static %}
 
 {% block page_title %}پشتیبانی{% endblock %}
-{% block meta_description %}برای پیگیری سفارش، ارسال، پرداخت و حساب کاربری از راهنمای پشتیبانی Hydrolalehzar استفاده کنید.{% endblock %}
+{% block meta_description %}راهنمای پشتیبانی هیدرو لاله‌زار برای مشاوره فنی، استعلام قیمت، ثبت و پیگیری سفارش، ارسال، پرداخت و گارانتی تجهیزات هیدرولیک و پنوماتیک.{% endblock %}
 {% block body_class %}support-page{% endblock %}
 
 {% block content %}
@@ -27,8 +27,8 @@
         <!-- Support Header -->
         <div class="support-header" data-aos="fade-up">
           <div class="header-content">
-            <h2>مرکز راهنما و پشتیبانی</h2>
-            <p>پاسخ پرسش‌ها، آموزش‌ها و راهنمایی تیم پشتیبانی را پیدا کنید</p>
+            <h2>پشتیبانی هیدرو لاله‌زار</h2>
+            <p>اگر در انتخاب تجهیزات هیدرولیک و پنوماتیک، استعلام قیمت، ثبت سفارش، پیگیری ارسال یا گارانتی کالا نیاز به راهنمایی دارید، تیم پشتیبانی در کنار شماست.</p>
           </div>
         </div>
 
@@ -37,18 +37,18 @@
           <div class="action-item live-chat">
             <div class="action-content">
               <i class="bi bi-chat-text"></i>
-              <h4>گفت‌وگوی آنلاین</h4>
-              <p>با تیم پشتیبانی گفت‌وگو کنید</p>
-              <a href="#" class="action-button">شروع گفت‌وگو</a>
+              <h4>فرم استعلام قیمت</h4>
+              <p>مشاوره و استعلام قیمت آنلاین</p>
+              <a href="{% url 'website:contact' %}" class="action-button">ثبت درخواست</a>
             </div>
           </div>
 
           <div class="action-item phone">
             <div class="action-content">
               <i class="bi bi-telephone"></i>
-              <h4>با ما تماس بگیرید</h4>
-              <p>پشتیبانی تلفنی شبانه‌روزی</p>
-              <a href="tel:1234567890" class="action-button">09125202919</a>
+              <h4>تماس با پشتیبانی</h4>
+              <p>پشتیبانی فروش و مشاوره فنی</p>
+              <a href="tel:09921177489" class="action-button">09921177489</a>
             </div>
           </div>
 
@@ -56,8 +56,8 @@
             <div class="action-content">
               <i class="bi bi-envelope"></i>
               <h4>پشتیبانی ایمیلی</h4>
-              <p>از طریق ایمیل پشتیبانی بگیرید</p>
-              <a href="#" class="action-button">ارسال ایمیل</a>
+              <p>ارسال مشخصات و درخواست</p>
+              <a href="{% url 'website:contact' %}" class="action-button">ارسال ایمیل</a>
             </div>
           </div>
         </div>
@@ -66,48 +66,48 @@
         <div class="help-categories" data-aos="fade-up" data-aos-delay="200">
           <h3>موضوعات پرکاربرد راهنما</h3>
           <div class="category-cards">
-            <a href="#" class="category-card" data-aos="zoom-in" data-aos-delay="100">
+            <a href="{% url 'website:contact' %}" class="category-card" data-aos="zoom-in" data-aos-delay="100">
               <span class="icon"><i class="bi bi-box-seam"></i></span>
               <h5>سفارش‌ها و ارسال</h5>
               <ul>
                 <li>پیگیری سفارش</li>
                 <li>روش‌های ارسال</li>
-                <li>بازگشت و تعویض کالا</li>
+                <li>زمان تحویل</li>
               </ul>
-              <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+              <span class="arrow"><i class="bi bi-arrow-left"></i></span>
             </a>
 
-            <a href="#" class="category-card" data-aos="zoom-in" data-aos-delay="200">
+            <a href="{% url 'website:contact' %}" class="category-card" data-aos="zoom-in" data-aos-delay="200">
               <span class="icon"><i class="bi bi-wallet2"></i></span>
-              <h5>صورتحساب و پرداخت</h5>
+              <h5>پرداخت و صورتحساب</h5>
               <ul>
                 <li>روش‌های پرداخت</li>
-                <li>صورتحساب‌ها</li>
-                <li>وضعیت بازپرداخت</li>
+                <li>هماهنگی پرداخت</li>
+                <li>پیگیری پرداخت</li>
               </ul>
-              <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+              <span class="arrow"><i class="bi bi-arrow-left"></i></span>
             </a>
 
-            <a href="#" class="category-card" data-aos="zoom-in" data-aos-delay="300">
+            <a href="{% url 'website:contact' %}" class="category-card" data-aos="zoom-in" data-aos-delay="300">
               <span class="icon"><i class="bi bi-person-gear"></i></span>
-              <h5>تنظیمات حساب</h5>
+              <h5>مشاوره فنی و انتخاب کالا</h5>
               <ul>
-                <li>مدیریت پروفایل</li>
-                <li>بازیابی گذرواژه</li>
-                <li>تنظیمات حریم خصوصی</li>
+                <li>انتخاب شیر برقی</li>
+                <li>انتخاب جک پنوماتیک</li>
+                <li>استعلام قیمت</li>
               </ul>
-              <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+              <span class="arrow"><i class="bi bi-arrow-left"></i></span>
             </a>
 
-            <a href="#" class="category-card" data-aos="zoom-in" data-aos-delay="400">
+            <a href="{% url 'website:contact' %}" class="category-card" data-aos="zoom-in" data-aos-delay="400">
               <span class="icon"><i class="bi bi-shield-check"></i></span>
-              <h5>امنیت</h5>
+              <h5>گارانتی و مرجوعی</h5>
               <ul>
-                <li>امنیت حساب</li>
-                <li>احراز هویت دومرحله‌ای</li>
-                <li>سیاست حریم خصوصی</li>
+                <li>شرایط گارانتی</li>
+                <li>بازگشت کالای معیوب</li>
+                <li>پشتیبانی پس از خرید</li>
               </ul>
-              <span class="arrow"><i class="bi bi-arrow-right"></i></span>
+              <span class="arrow"><i class="bi bi-arrow-left"></i></span>
             </a>
           </div>
         </div>
@@ -118,30 +118,23 @@
             <div class="col-lg-6">
               <div class="content-box">
                 <h3>منابع خودیاری</h3>
-                <p class="subtitle">با منابع جامع ما سریع‌تر پاسخ پرسش‌هایتان را پیدا کنید</p>
+                <p class="subtitle">با راهنماهای تخصصی سریع‌تر پاسخ پرسش‌های خود را پیدا کنید</p>
                 <div class="resource-links">
-                  <a href="#" class="resource-link">
-                    <i class="bi bi-play-circle"></i>
-                    <div class="link-content">
-                      <h6>آموزش‌های ویدیویی</h6>
-                      <p>راهنماهای ویدیویی گام‌به‌گام</p>
-                    </div>
-                  </a>
-                  <a href="#" class="resource-link">
+                  <a href="{% url 'website:contact' %}" class="resource-link">
                     <i class="bi bi-file-text"></i>
                     <div class="link-content">
-                      <h6>راهنماهای کاربری</h6>
-                      <p>مستندات کامل</p>
+                      <h6>راهنمای انتخاب کالا</h6>
+                      <p>مشخصات فنی و انتخاب تجهیزات</p>
                     </div>
                   </a>
-                  <a href="#" class="resource-link">
+                  <a href="{% url 'website:contact' %}" class="resource-link">
                     <i class="bi bi-book"></i>
                     <div class="link-content">
-                      <h6>پایگاه دانش</h6>
-                      <p>مقاله‌ها و آموزش‌ها</p>
+                      <h6>پایگاه دانش هیدرولیک</h6>
+                      <p>مقاله‌ها و آموزش‌های تخصصی</p>
                     </div>
                   </a>
-                  <a href="#" class="resource-link">
+                  <a href="{% url 'website:contact' %}" class="resource-link">
                     <i class="bi bi-tools"></i>
                     <div class="link-content">
                       <h6>عیب‌یابی</h6>
@@ -157,31 +150,31 @@
                 <div class="faq-list">
                   <div class="faq-item">
                     <h3>
-                      چطور سفارش خود را پیگیری کنم؟
+                      برای استعلام قیمت چه اطلاعاتی لازم است؟
                       <i class="bi bi-plus faq-toggle"></i>
                     </h3>
                     <div class="faq-answer">
-                      <p>برای پیگیری سفارش، شماره سفارش خود را در بخش پیگیری وارد کنید.</p>
+                      <p>مدل کالا، برند، سایز و مشخصات فنی را اعلام کنید. اگر مدل را نمی‌دانید، عکس پلاک یا قطعه را ارسال کنید.</p>
                     </div>
                   </div>
 
                   <div class="faq-item">
                     <h3>
-                      آیا می‌توانم نشانی ارسال را تغییر دهم؟
+                      آیا ارسال به شهرستان انجام می‌شود؟
                       <i class="bi bi-plus faq-toggle"></i>
                     </h3>
                     <div class="faq-answer">
-                      <p>پیش از ارسال کالا، برای تغییر نشانی با پشتیبانی تماس بگیرید.</p>
+                      <p>بله، ارسال به سراسر کشور انجام می‌شود. زمان تحویل به مقصد و شرکت حمل‌ونقل بستگی دارد.</p>
                     </div>
                   </div>
 
                   <div class="faq-item">
                     <h3>
-                      چه روش‌های پرداختی را می‌پذیرید؟
+                      اگر کالا معیوب باشد چه کنم؟
                       <i class="bi bi-plus faq-toggle"></i>
                     </h3>
                     <div class="faq-answer">
-                      <p>کارت‌های اعتباری رایج و PayPal پذیرفته می‌شوند.</p>
+                      <p>موضوع را سریعاً با پشتیبانی مطرح کنید و شماره سفارش، تصویر کالا و شرح ایراد را ارائه دهید تا در چارچوب شرایط گارانتی و مرجوعی بررسی شود.</p>
                     </div>
                   </div>
                 </div>
@@ -194,5 +187,4 @@
 
     </section><!-- /Support Section -->
 
-  
 {% endblock content %}

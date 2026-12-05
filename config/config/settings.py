@@ -122,7 +122,9 @@ USE_TZ: bool = True
 
 STATIC_URL: str = "static/"
 STATIC_ROOT: Path = BASE_DIR / "staticfiles"
-STATICFILES_DIRS = [BASE_DIR / "static",]
+STATICFILES_DIRS = [
+    BASE_DIR / "static",
+]
 
 # Media files (Images)
 MEDIA_URL: str = "media/"

@@ -34,7 +34,7 @@
               </div>
               <div class="info-content">
                 <h4>نشانی ما</h4>
-                <p>تهران، خیابان نمونه، پلاک ۱۸۴۲</p>
+                <p>تهران، خیابان لاله‌زار جنوبی، کوچه اتحادیه، پاساژ اتحادیه، طبقه همکف</p>
               </div>
             </div>
           </div>
@@ -45,9 +45,9 @@
                 <i class="bi bi-envelope"></i>
               </div>
               <div class="info-content">
-                <h4>نشانی ایمیل</h4>
-                <p>info@example.com</p>
-                <p>contact@example.com</p>
+                <h4>تماس</h4>
+                <p>09125202919</p>
+                <p>09386144489</p>
               </div>
             </div>
           </div>
@@ -70,7 +70,7 @@
 
       <!-- Google Maps (Full Width) -->
       <div class="map-section" data-aos="fade-up" data-aos-delay="200">
-        <iframe src="https://maps.google.com/maps?q=35.4875116614974,51.680539775101444&z=15&output=embed" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <iframe src="https://maps.google.com/maps?q=35.690987,51.422273&z=15&output=embed" width="100%" height="500" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
       </div>
 
       <!-- Contact Form Section (Overlapping) -->
@@ -80,7 +80,8 @@
             <div class="contact-form-wrapper">
               <h2 class="text-center mb-4">با ما در تماس باشید</h2>
 
-              <form action="forms/contact.php" method="post" class="php-email-form">
+              <form action="{% url 'website:contact' %}" method="post" data-aos="fade-up" data-aos-delay="200">
+                {% csrf_token %}
                 <div class="row g-3">
                   <div class="col-md-6">
                     <div class="form-group">
@@ -118,14 +119,10 @@
                     </div>
                   </div>
 
-                  <div class="col-12">
-                    <div class="loading">در حال بارگذاری</div>
-                    <div class="error-message"></div>
-                    <div class="sent-message">پیام شما ارسال شد. سپاسگزاریم!</div>
-                  </div>
-
-                  <div class="col-12 text-center">
-                    <button type="submit" class="btn btn-primary btn-submit">ارسال پیام</button>
+                  <div class="php-email-form">
+                    <div class="col-12 text-center">
+                      <button type="submit" class="btn btn-primary btn-submit">ارسال پیام</button>
+                    </div>
                   </div>
                 </div>
               </form>
