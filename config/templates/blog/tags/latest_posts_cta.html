@@ -1,0 +1,57 @@
+{% load static %}
+
+<section id="call-to-action" class="call-to-action section">
+
+  <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+    <div class="row">
+      <div class="col-lg-8 mx-auto">
+        <div class="main-content text-center" data-aos="zoom-in" data-aos-delay="200">
+
+          <h2 data-aos="fade-up" data-aos-delay="300">وبلاگ هیدرو لاله‌زار</h2>
+
+          <p class="subtitle" data-aos="fade-up" data-aos-delay="350"> پیش از خرید، نیازها و اولویت‌های خود را مشخص کنید. مقایسه ویژگی‌ها و توجه به کیفیت کمک می‌کند انتخابی مناسب‌تر و ماندگارتر داشته باشید.</p>
+          <div class="action-buttons" data-aos="fade-up" data-aos-delay="450">
+            <a href="{% url 'blog:blog' %}" class="btn-shop-now">بیشتر بخوانید</a>
+            <a href="{% url 'blog:blog' %}" class="btn-view-deals">مشاهده همه مقالات</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row featured-products-row" data-aos="fade-up" data-aos-delay="500">
+      {% for post in posts %}
+      <div class="col-lg-3 col-md-6" data-aos="zoom-in" data-aos-delay="{% cycle '100' '150' '200' '250' %}">
+        <div class="product-showcase">
+          <div class="product-image">
+            <a href="{{ post.get_absolute_url }}">
+              {% if post.hero_img %}
+                <img src="{{ post.hero_img.url }}" alt="{{ post.title }}" class="img-fluid" loading="lazy">
+              {% else %}
+                <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ post.title }}" class="img-fluid" loading="lazy">
+              {% endif %}
+            </a>
+            <div class="discount-badge">{{ post.category.name }}</div>
+          </div>
+          <div class="product-details">
+            <h6><a href="{{ post.get_absolute_url }}">{{ post.title }}</a></h6>
+            <div class="price-section">
+              <span class="sale-price">{{ post.author.name }}</span>
+            </div>
+            <div class="rating-stars">
+              <i class="bi bi-chat-text"></i>
+              <span class="rating-count">({{ post.approved_comments_count }} دیدگاه)</span>
+            </div>
+          </div>
+        </div>
+      </div><!-- End Product Showcase -->
+      {% empty %}
+      <div class="col-12 text-center">
+        <p class="mb-0">در حال حاضر مقاله‌ای منتشر نشده است.</p>
+      </div>
+      {% endfor %}
+    </div>
+
+  </div>
+
+</section>

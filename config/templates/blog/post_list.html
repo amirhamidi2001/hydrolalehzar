@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block page_title %}
+  {% if active_category %}
+    وبلاگ | {{ active_category.name }}
+  {% elif active_tag %}
+    وبلاگ | {{ active_tag.name }}
+  {% else %}
+    وبلاگ
+  {% endif %}
+{% endblock %}
+{% block meta_description %}مقاله‌ها و تازه‌های سبک زندگی، فناوری و خرید را در وبلاگ Hydrolalehzar بخوانید.{% endblock %}
+{% block body_class %}index-page{% endblock %}
+{% block nav_blog %} class="active" aria-current="page"{% endblock %}
+
+{% block content %}
+    <!-- Page Title -->
+    <div class="page-title light-background">
+      <div class="container d-lg-flex justify-content-between align-items-center">
+        <h1 class="mb-2 mb-lg-0">
+          {% if active_category %}
+            دسته‌بندی: {{ active_category.name }}
+          {% elif active_tag %}
+            برچسب: {{ active_tag.name }}
+          {% else %}
+            وبلاگ
+          {% endif %}
+        </h1>
+        <nav class="breadcrumbs">
+          <ol>
+            <li><a href="{% url 'website:index' %}">صفحه اصلی</a></li>
+              {% if active_category %}
+                <li class="current">{{ active_category.name }}</li>
+              {% elif active_tag %}
+                <li class="current">{{ active_tag.name }}</li>
+              {% endif %}
+          </ol>
+        </nav>
+      </div>
+    </div><!-- End Page Title -->
+
+    <!-- Blog Hero Section -->
+    {% if main_post or left_side_posts or right_side_posts %}
+    <section id="blog-hero" class="blog-hero section">
+
+      <div class="container" data-aos="fade-up">
+
+        <div class="row g-4">
+          <!-- Left Side Posts -->
+          <div class="col-lg-3">
+            <div class="side-posts">
+              {% for side_post in left_side_posts %}
+              <article class="post-item side-post" data-aos="fade-right" data-aos-delay="{% if forloop.first %}100{% else %}200{% endif %}">
+                <div class="post-img">
+                  <a href="{{ side_post.get_absolute_url }}">
+                    {% if side_post.hero_img %}
+                      <img src="{{ side_post.hero_img.url }}" alt="{{ side_post.title }}" class="img-fluid" loading="lazy">
+                    {% else %}
+                      <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ side_post.title }}" class="img-fluid" loading="lazy">
+                    {% endif %}
+                  </a>
+                  <span class="category {{ side_post.category.slug }}">{{ side_post.category.name }}</span>
+                </div>
+                <div class="post-content">
+                  <h3 class="post-title">
+                    <a href="{{ side_post.get_absolute_url }}">{{ side_post.title }}</a>
+                  </h3>
+                  <div class="post-meta">
+                    <span>{{ side_post.published_at|date:"j m Y" }}</span>
+                    <span class="dot">•</span>
+                    <span>{{ side_post.approved_comments_count }} دیدگاه</span>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+
+          <!-- Main Post -->
+          <div class="col-lg-6">
+            {% if main_post %}
+            <article class="post-item main-post" data-aos="fade-up">
+              <div class="post-img">
+                <a href="{{ main_post.get_absolute_url }}">
+                  {% if main_post.hero_img %}
+                    <img src="{{ main_post.hero_img.url }}" alt="{{ main_post.title }}" class="img-fluid">
+                  {% else %}
+                    <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ main_post.title }}" class="img-fluid">
+                  {% endif %}
+                </a>
+                <span class="category {{ main_post.category.slug }}">{{ main_post.category.name }}</span>
+              </div>
+              <div class="post-content">
+                <h2 class="post-title">
+                  <a href="{{ main_post.get_absolute_url }}">{{ main_post.title }}</a>
+                </h2>
+                <p class="post-excerpt">
+                  {{ main_post.lead|default:main_post.content|striptags|truncatewords:32 }}
+                </p>
+                <div class="post-meta">
+                  <span>{{ main_post.published_at|date:"j m Y" }}</span>
+                  <span class="dot">•</span>
+                  <span>{{ main_post.approved_comments_count }} دیدگاه</span>
+                </div>
+              </div>
+            </article>
+            {% endif %}
+          </div>
+
+          <!-- Right Side Posts -->
+          <div class="col-lg-3">
+            <div class="side-posts">
+              {% for side_post in right_side_posts %}
+              <article class="post-item side-post" data-aos="fade-left" data-aos-delay="{% if forloop.first %}100{% else %}200{% endif %}">
+                <div class="post-img">
+                  <a href="{{ side_post.get_absolute_url }}">
+                    {% if side_post.hero_img %}
+                      <img src="{{ side_post.hero_img.url }}" alt="{{ side_post.title }}" class="img-fluid" loading="lazy">
+                    {% else %}
+                      <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ side_post.title }}" class="img-fluid" loading="lazy">
+                    {% endif %}
+                  </a>
+                  <span class="category {{ side_post.category.slug }}">{{ side_post.category.name }}</span>
+                </div>
+                <div class="post-content">
+                  <h3 class="post-title">
+                    <a href="{{ side_post.get_absolute_url }}">{{ side_post.title }}</a>
+                  </h3>
+                  <div class="post-meta">
+                    <span>{{ side_post.published_at|date:"j m Y" }}</span>
+                    <span class="dot">•</span>
+                    <span>{{ side_post.approved_comments_count }} دیدگاه</span>
+                  </div>
+                </div>
+              </article>
+              {% endfor %}
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Blog Hero Section -->
+    {% endif %}
+
+    <!-- Blog Posts Section -->
+    <section id="blog-posts" class="blog-posts section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+        <div class="row gy-4">
+
+          {% for post in posts %}
+          <div class="col-lg-4">
+            <article>
+
+              <div class="post-img">
+                <a href="{{ post.get_absolute_url }}">
+                  {% if post.hero_img %}
+                    <img src="{{ post.hero_img.url }}" alt="{{ post.title }}" class="img-fluid">
+                  {% else %}
+                    <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ post.title }}" class="img-fluid">
+                  {% endif %}
+                </a>
+              </div>
+
+              <p class="post-category">
+                <a href="{% url 'blog:blog' %}?category={{ post.category.slug }}">{{ post.category.name }}</a>
+              </p>
+
+              <h2 class="title">
+                <a href="{{ post.get_absolute_url }}">{{ post.title }}</a>
+              </h2>
+
+              <div class="d-flex align-items-center">
+                {% if post.author.avatar %}
+                  <img src="{{ post.author.avatar.url }}" alt="{{ post.author.name }}" class="img-fluid post-author-img flex-shrink-0">
+                {% else %}
+                  <img src="{% static 'assets/img/about/logo.webp' %}" alt="{{ post.author.name }}" class="img-fluid post-author-img flex-shrink-0">
+                {% endif %}
+                <div class="post-meta">
+                  <p class="post-author">{{ post.author.name }}</p>
+                  <p class="post-date">
+                    <time datetime="{{ post.published_at|date:'Y-m-d' }}">{{ post.published_at|date:"j m Y" }}</time>
+                  </p>
+                </div>
+              </div>
+
+            </article>
+          </div><!-- End post list item -->
+          {% empty %}
+          <div class="col-12 text-center py-5">
+            <p class="mb-0">در حال حاضر مقاله‌ای برای نمایش وجود ندارد.</p>
+          </div>
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </section><!-- /Blog Posts Section -->
+
+    <!-- Pagination 2 Section -->
+    {% if is_paginated %}
+    <section id="pagination-2" class="pagination-2 section">
+
+      <div class="container">
+        <nav class="d-flex justify-content-center" aria-label="پیمایش صفحات">
+          <ul>
+            {% if page_obj.has_previous %}
+            <li>
+              <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.previous_page_number }}" aria-label="صفحه قبلی">
+                <i class="bi bi-arrow-right"></i>
+                <span class="d-none d-sm-inline">قبلی</span>
+              </a>
+            </li>
+            {% endif %}
+
+            {% for num in paginator.page_range %}
+              {% if page_obj.number == num %}
+                <li><a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ num }}" class="active">{{ num }}</a></li>
+              {% elif num == 1 or num == paginator.num_pages or num >= page_obj.number|add:"-2" and num <= page_obj.number|add:"2" %}
+                <li><a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ num }}">{{ num }}</a></li>
+              {% elif num == page_obj.number|add:"-3" or num == page_obj.number|add:"3" %}
+                <li class="ellipsis">...</li>
+              {% endif %}
+            {% endfor %}
+
+            {% if page_obj.has_next %}
+            <li>
+              <a href="?{% if query_string %}{{ query_string }}&{% endif %}page={{ page_obj.next_page_number }}" aria-label="صفحه بعدی">
+                <span class="d-none d-sm-inline">بعدی</span>
+                <i class="bi bi-arrow-left"></i>
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+        </nav>
+      </div>
+
+    </section><!-- /Pagination 2 Section -->
+    {% endif %}
+
+{% endblock content %}

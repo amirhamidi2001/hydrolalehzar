@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% load static %}
+{% load blog_tags %}
 
 {% block title %}{{ site_name }} | فروشگاه آنلاین پوشاک، لوازم و محصولات منتخب{% endblock %}
 {% block meta_description %}فروشگاه آنلاین Hydrolalehzar؛ مجموعه‌ای متنوع از پوشاک، لوازم و محصولات منتخب را با پیشنهادهای ویژه ببینید.{% endblock %}
@@ -734,5 +735,8 @@
 
     </section><!-- /Call To Action Section -->
 
-  
+    <!-- Latest Posts Cta -->
+    {% latest_posts_cta %}
+    <!-- /Latest Posts Cta -->
+
 {% endblock content %}
